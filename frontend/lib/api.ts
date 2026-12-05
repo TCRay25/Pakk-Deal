@@ -1185,25 +1185,45 @@ export async function api<T = any>(path: string, init?: RequestInit): Promise<T>
     })) as T;
   }
 
-  if (pathname === "/admin/payments" && method === "GET") {
+  if ((pathname === "/admin/payments" || pathname === "/admin/payments/pending") && method === "GET") {
     const status = query.get("status") || "pending";
-    const list = st.deals.filter((d) =>
+    const q = (query.get("q") || "").trim().toLowerCase();
+    let list = st.deals.filter((d) =>
       status === "all" ? Boolean(d.payment_trx_id) : d.status === "payment_pending" || d.payment_status === status
     );
-    return list.map((d) => ({
-      id: d.id,
-      code: d.code,
-      product: d.product,
-      buyer_name: d.buyer_name,
-      buyer_phone: d.buyer_phone,
-      seller_name: d.seller_name || "Seller",
-      payment_method: d.payment_method || "bkash",
-      payment_sender: d.payment_sender || d.buyer_phone,
-      payment_trx_id: d.payment_trx_id || "DEMO-TRX",
-      payment_amount: d.payment_amount || d.total_amount,
-      payment_status: d.payment_status || "pending",
-      payment_submitted_at: d.payment_submitted_at || d.updated_at,
-    })) as T;
+    if (q) {
+      list = list.filter(
+        (d) =>
+          (d.payment_trx_id || "").toLowerCase().includes(q) ||
+          d.code.toLowerCase().includes(q) ||
+          d.buyer_phone.toLowerCase().includes(q) ||
+          (d.payment_sender || "").toLowerCase().includes(q)
+      );
+    }
+    return list.map((d) => {
+      const payAmt = d.payment_amount || d.total_amount;
+      return {
+        id: d.id,
+        code: d.code,
+        product: d.product,
+        status: d.status,
+        deal_type: d.deal_type,
+        total_amount: d.total_amount,
+        buyer_name: d.buyer_name,
+        buyer_phone: d.buyer_phone,
+        seller_name: d.seller_name || "Seller",
+        seller_phone: d.seller_phone || "",
+        payment_method: d.payment_method || "bkash",
+        payment_sender: d.payment_sender || d.buyer_phone,
+        payment_sender_phone: d.payment_sender || d.buyer_phone,
+        payment_trx_id: d.payment_trx_id || "DEMO-TRX",
+        payment_amount: payAmt,
+        payment_status: d.payment_status || "pending",
+        payment_submitted_at: d.payment_submitted_at || d.updated_at,
+        amount_mismatch: payAmt > 0 && payAmt !== d.total_amount,
+        created_at: d.created_at,
+      };
+    }) as T;
   }
 
   if (pathname === "/admin/payouts/pending" && method === "GET") {

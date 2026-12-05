@@ -51,7 +51,8 @@ export default function AdminSidebar() {
 
         <nav className="flex md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
           {links.map((link) => {
-            const active = pathname === link.href;
+            const normalizedPath = (pathname || "").replace(/\/$/, "") || "/";
+            const active = normalizedPath === link.href;
             return (
               <Link
                 key={link.href}

@@ -5,6 +5,10 @@
   "outputDirectory": "frontend/out",
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/payments", "destination": "/admin/payments/" },
+    { "source": "/payments/", "destination": "/admin/payments/" }
+  ],
   "rewrites": [
     { "source": "/deal/:code", "destination": "/deal/PD-1001/index.html" },
     { "source": "/deal/:code/", "destination": "/deal/PD-1001/index.html" },
