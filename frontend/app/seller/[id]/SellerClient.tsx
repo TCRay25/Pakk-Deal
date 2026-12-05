@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { toBengaliDigits } from "@/lib/settings";
@@ -25,7 +26,9 @@ type SellerData = {
 
 export default function PublicSellerPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
-  const id = resolvedParams.id;
+  const pathname = usePathname();
+  const pathSegments = (pathname || "").split("/").filter(Boolean);
+  const id = (pathSegments[0] === "seller" && pathSegments[1]) ? decodeURIComponent(pathSegments[1]) : resolvedParams.id;
   const { t, lang } = useI18n();
   const [data, setData] = useState<SellerData | null>(null);
   const [loading, setLoading] = useState(true);

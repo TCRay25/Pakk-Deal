@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { api, post, Dispute, API } from "@/lib/api";
+import { api, post, Dispute } from "@/lib/api";
+import { makeMockPhotoDataUrl } from "@/lib/mockData";
 import { useI18n } from "@/lib/i18n";
 import { useSocket } from "@/lib/socket";
 
@@ -269,15 +270,18 @@ export default function AdminDisputesPage() {
                         </span>
                         {listingPhotos.length > 0 ? (
                           <div className="space-y-1.5">
-                            {listingPhotos.map((lp: any) => (
-                              <img
-                                key={lp.id}
-                                src={`${API}/deals/${m.code}/evidence/${lp.id}`}
-                                alt="Listing evidence"
-                                className="w-full h-36 object-contain bg-neutral-50 dark:bg-neutral-900 border cursor-pointer hover:opacity-90 transition"
-                                onClick={() => setPreviewImage(`${API}/deals/${m.code}/evidence/${lp.id}`)}
-                              />
-                            ))}
+                            {listingPhotos.map((lp: any) => {
+                              const imgUrl = lp.file_path?.startsWith("data:") ? lp.file_path : makeMockPhotoDataUrl(`${m.code} Listing Photo`, "#10b981");
+                              return (
+                                <img
+                                  key={lp.id}
+                                  src={imgUrl}
+                                  alt="Listing evidence"
+                                  className="w-full h-36 object-contain bg-neutral-50 dark:bg-neutral-900 border cursor-pointer hover:opacity-90 transition"
+                                  onClick={() => setPreviewImage(imgUrl)}
+                                />
+                              );
+                            })}
                           </div>
                         ) : (
                           <div className="h-36 flex items-center justify-center text-xs text-neutral-400 italic border border-dashed">
@@ -291,14 +295,17 @@ export default function AdminDisputesPage() {
                         <span className="text-[11px] font-bold uppercase tracking-wide text-neutral-600 dark:text-neutral-400 block border-b border-neutral-200 dark:border-neutral-800 pb-1">
                           2. {lang === "bn" ? "প্রি-ডিসপ্যাচ প্যাকিং (বিক্রেতা)" : "Pre-Dispatch (Seller)"}
                         </span>
-                        {preDispatch ? (
-                          <img
-                            src={`${API}/deals/${m.code}/evidence/${preDispatch.id}`}
-                            alt="Pre-dispatch packaging"
-                            className="w-full h-36 object-contain bg-neutral-50 dark:bg-neutral-900 border cursor-pointer hover:opacity-90 transition"
-                            onClick={() => setPreviewImage(`${API}/deals/${m.code}/evidence/${preDispatch.id}`)}
-                          />
-                        ) : (
+                        {preDispatch ? (() => {
+                          const imgUrl = preDispatch.file_path?.startsWith("data:") ? preDispatch.file_path : makeMockPhotoDataUrl(`${m.code} Pre-Dispatch`, "#0284c7");
+                          return (
+                            <img
+                              src={imgUrl}
+                              alt="Pre-dispatch packaging"
+                              className="w-full h-36 object-contain bg-neutral-50 dark:bg-neutral-900 border cursor-pointer hover:opacity-90 transition"
+                              onClick={() => setPreviewImage(imgUrl)}
+                            />
+                          );
+                        })() : (
                           <div className="h-36 flex items-center justify-center text-xs text-neutral-400 italic border border-dashed">
                             {lang === "bn" ? "ছবি আপলোড হয়নি" : "Not uploaded"}
                           </div>
@@ -310,14 +317,17 @@ export default function AdminDisputesPage() {
                         <span className="text-[11px] font-bold uppercase tracking-wide text-neutral-600 dark:text-neutral-400 block border-b border-neutral-200 dark:border-neutral-800 pb-1">
                           3. {lang === "bn" ? "পার্সেল লেবেল (বায়ার)" : "Parcel Label (Buyer)"}
                         </span>
-                        {parcelLabel ? (
-                          <img
-                            src={`${API}/deals/${m.code}/evidence/${parcelLabel.id}`}
-                            alt="Parcel label"
-                            className="w-full h-36 object-contain bg-neutral-50 dark:bg-neutral-900 border cursor-pointer hover:opacity-90 transition"
-                            onClick={() => setPreviewImage(`${API}/deals/${m.code}/evidence/${parcelLabel.id}`)}
-                          />
-                        ) : (
+                        {parcelLabel ? (() => {
+                          const imgUrl = parcelLabel.file_path?.startsWith("data:") ? parcelLabel.file_path : makeMockPhotoDataUrl(`${m.code} Parcel Label`, "#d97706");
+                          return (
+                            <img
+                              src={imgUrl}
+                              alt="Parcel label"
+                              className="w-full h-36 object-contain bg-neutral-50 dark:bg-neutral-900 border cursor-pointer hover:opacity-90 transition"
+                              onClick={() => setPreviewImage(imgUrl)}
+                            />
+                          );
+                        })() : (
                           <div className="h-36 flex items-center justify-center text-xs text-neutral-400 italic border border-dashed">
                             {lang === "bn" ? "লেবেল নেই" : "No label"}
                           </div>
@@ -329,14 +339,17 @@ export default function AdminDisputesPage() {
                         <span className="text-[11px] font-bold uppercase tracking-wide text-accent block border-b border-neutral-200 dark:border-neutral-800 pb-1">
                           4. {lang === "bn" ? "আনবক্সিং পণ্য (বায়ার)" : "Unboxing Item (Buyer)"}
                         </span>
-                        {unboxingItem ? (
-                          <img
-                            src={`${API}/deals/${m.code}/evidence/${unboxingItem.id}`}
-                            alt="Unboxing item"
-                            className="w-full h-36 object-contain bg-neutral-50 dark:bg-neutral-900 border cursor-pointer hover:opacity-90 transition"
-                            onClick={() => setPreviewImage(`${API}/deals/${m.code}/evidence/${unboxingItem.id}`)}
-                          />
-                        ) : (
+                        {unboxingItem ? (() => {
+                          const imgUrl = unboxingItem.file_path?.startsWith("data:") ? unboxingItem.file_path : makeMockPhotoDataUrl(`${m.code} Unboxing`, "#e11d48");
+                          return (
+                            <img
+                              src={imgUrl}
+                              alt="Unboxing item"
+                              className="w-full h-36 object-contain bg-neutral-50 dark:bg-neutral-900 border cursor-pointer hover:opacity-90 transition"
+                              onClick={() => setPreviewImage(imgUrl)}
+                            />
+                          );
+                        })() : (
                           <div className="h-36 flex items-center justify-center text-xs text-neutral-400 italic border border-dashed">
                             {lang === "bn" ? "ছবি নেই" : "No photo"}
                           </div>
@@ -382,19 +395,22 @@ export default function AdminDisputesPage() {
                   </div>
 
                   {/* Seller Rebuttal if present */}
-                  {rebuttalPhoto && (
-                    <div className="p-3 border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 text-xs space-y-2">
-                      <span className="font-bold text-neutral-800 dark:text-neutral-200 uppercase block">
-                        {lang === "bn" ? "বিক্রেতার পাল্টা প্রমাণ (Rebuttal Photo):" : "Seller Rebuttal Evidence Photo:"}
-                      </span>
-                      <img
-                        src={`${API}/deals/${m.code}/evidence/${rebuttalPhoto.id}`}
-                        alt="Seller rebuttal"
-                        className="w-48 h-32 object-contain bg-white dark:bg-black border cursor-pointer"
-                        onClick={() => setPreviewImage(`${API}/deals/${m.code}/evidence/${rebuttalPhoto.id}`)}
-                      />
-                    </div>
-                  )}
+                  {rebuttalPhoto && (() => {
+                    const imgUrl = rebuttalPhoto.file_path?.startsWith("data:") ? rebuttalPhoto.file_path : makeMockPhotoDataUrl(`${m.code} Rebuttal`, "#7c3aed");
+                    return (
+                      <div className="p-3 border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 text-xs space-y-2">
+                        <span className="font-bold text-neutral-800 dark:text-neutral-200 uppercase block">
+                          {lang === "bn" ? "বিক্রেতার পাল্টা প্রমাণ (Rebuttal Photo):" : "Seller Rebuttal Evidence Photo:"}
+                        </span>
+                        <img
+                          src={imgUrl}
+                          alt="Seller rebuttal"
+                          className="w-48 h-32 object-contain bg-white dark:bg-black border cursor-pointer"
+                          onClick={() => setPreviewImage(imgUrl)}
+                        />
+                      </div>
+                    );
+                  })()}
 
                   {/* Admin Decision Action Bar */}
                   {isActionable ? (
@@ -589,14 +605,17 @@ export default function AdminDisputesPage() {
                     <span className="text-xs uppercase font-bold text-neutral-500 block">
                       {lang === "bn" ? "প্রমাণ ছবি:" : "Photo Evidence:"}
                     </span>
-                    {d.has_photo ? (
-                      <img
-                        src={`${API}/disputes/${d.id}/photo`}
-                        alt="Dispute evidence"
-                        className="w-full max-h-64 object-contain border cursor-pointer"
-                        onClick={() => setPreviewImage(`${API}/disputes/${d.id}/photo`)}
-                      />
-                    ) : (
+                    {d.has_photo ? (() => {
+                      const imgUrl = (d as any).photo_url?.startsWith("data:") ? (d as any).photo_url : makeMockPhotoDataUrl(`Dispute #${d.id} Evidence`, "#e11d48");
+                      return (
+                        <img
+                          src={imgUrl}
+                          alt="Dispute evidence"
+                          className="w-full max-h-64 object-contain border cursor-pointer"
+                          onClick={() => setPreviewImage(imgUrl)}
+                        />
+                      );
+                    })() : (
                       <div className="p-8 text-center border border-dashed text-xs text-neutral-500">
                         No photo attached
                       </div>

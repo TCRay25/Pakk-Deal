@@ -1,11 +1,15 @@
 "use client";
 import { use, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 export default function DisputePage({ params }: { params: Promise<{ code: string }> }) {
-  const { code } = use(params);
+  const { code: paramCode } = use(params);
+  const pathname = usePathname();
+  const pathSegments = (pathname || "").split("/").filter(Boolean);
+  const code = (pathSegments[0] === "dispute" && pathSegments[1]) ? decodeURIComponent(pathSegments[1]) : paramCode;
   const { t, lang } = useI18n();
   const [reason, setReason] = useState("");
   const [file, setFile] = useState<File | null>(null);

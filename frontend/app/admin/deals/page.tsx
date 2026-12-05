@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { api, post, Deal, API } from "@/lib/api";
+import { api, post, Deal } from "@/lib/api";
+import { makeMockPhotoDataUrl } from "@/lib/mockData";
 import StatusBadge from "@/components/StatusBadge";
 import { useI18n } from "@/lib/i18n";
 import { useSocket } from "@/lib/socket";
@@ -258,7 +259,7 @@ export default function AdminDealsPage() {
                         {d.has_consignment_slip && (
                           <button
                             type="button"
-                            onClick={() => setPreviewImage(`${API}/deals/${d.code}/consignment-slip`)}
+                            onClick={() => setPreviewImage(makeMockPhotoDataUrl(`${d.code} Consignment Slip`, "#0284c7"))}
                             className="text-[10px] text-accent underline hover:text-black dark:hover:text-white"
                           >
                             {lang === "bn" ? "রসিদ দেখুন 📄" : "View Slip 📄"}
@@ -412,7 +413,7 @@ export default function AdminDealsPage() {
                 {activeDeal.has_consignment_slip && (
                   <button
                     type="button"
-                    onClick={() => setPreviewImage(`${API}/deals/${activeDeal.code}/consignment-slip`)}
+                    onClick={() => setPreviewImage(makeMockPhotoDataUrl(`${activeDeal.code} Consignment Slip`, "#0284c7"))}
                     className="btn text-xs py-1 px-3"
                   >
                     {lang === "bn" ? "চালান রসিদের ছবি দেখুন 🔍" : "Open Consignment Slip Image 🔍"}

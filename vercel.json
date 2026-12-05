@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "installCommand": "cd frontend && npm install",
+  "buildCommand": "cd frontend && npm run build",
+  "outputDirectory": "frontend/out",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/deal/:code", "destination": "/deal/PD-1001/index.html" },
+    { "source": "/deal/:code/", "destination": "/deal/PD-1001/index.html" },
+    { "source": "/dispute/:code", "destination": "/dispute/PD-1001/index.html" },
+    { "source": "/dispute/:code/", "destination": "/dispute/PD-1001/index.html" },
+    { "source": "/seller/:id", "destination": "/seller/1/index.html" },
+    { "source": "/seller/:id/", "destination": "/seller/1/index.html" }
+  ]
+}

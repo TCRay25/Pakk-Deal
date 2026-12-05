@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { api, post, DealDetailResponse, API } from "@/lib/api";
+import { useRouter, usePathname } from "next/navigation";
+import { api, post, DealDetailResponse } from "@/lib/api";
+import { makeMockPhotoDataUrl } from "@/lib/mockData";
 import { useI18n } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
 import { useSocket } from "@/lib/socket";
@@ -45,7 +46,9 @@ function useCountdown(targetIsoDate?: string | null, isPaused: boolean = false) 
 
 export default function DealPage({ params }: { params: Promise<{ code: string }> }) {
   const resolvedParams = use(params);
-  const code = resolvedParams.code;
+  const pathname = usePathname();
+  const pathSegments = (pathname || "").split("/").filter(Boolean);
+  const code = (pathSegments[0] === "deal" && pathSegments[1]) ? decodeURIComponent(pathSegments[1]) : resolvedParams.code;
   const { t, lang } = useI18n();
   const { user } = useAuth();
   const { joinDeal, leaveDeal, on, isConnected } = useSocket();
@@ -1135,7 +1138,7 @@ export default function DealPage({ params }: { params: Promise<{ code: string }>
                 <TrackingTimeline
                   tracking={data.tracking}
                   deal={deal}
-                  onViewSlip={() => setPreviewImage(`${API}/deals/${deal.code}/consignment-slip`)}
+                  onViewSlip={() => setPreviewImage(makeMockPhotoDataUrl(`${deal.code} Consignment Slip`, "#0284c7"))}
                 />
 
                 {/* Demo courier simulation buttons */}
@@ -1173,7 +1176,7 @@ export default function DealPage({ params }: { params: Promise<{ code: string }>
                 <TrackingTimeline
                   tracking={data.tracking}
                   deal={deal}
-                  onViewSlip={() => setPreviewImage(`${API}/deals/${deal.code}/consignment-slip`)}
+                  onViewSlip={() => setPreviewImage(makeMockPhotoDataUrl(`${deal.code} Consignment Slip`, "#0284c7"))}
                 />
 
                 {/* Mismatch Claim Card when active */}
@@ -1296,7 +1299,7 @@ export default function DealPage({ params }: { params: Promise<{ code: string }>
                               <span className="text-[10px] font-mono uppercase block text-neutral-500 truncate">{ev.kind.replace("_", " ")}</span>
                               <button
                                 type="button"
-                                onClick={() => setPreviewImage(`${API}/deals/${deal.code}/evidence/${ev.id}`)}
+                                onClick={() => setPreviewImage((ev as any).file_path?.startsWith("data:") ? (ev as any).file_path : makeMockPhotoDataUrl(`${deal.code} ${ev.kind}`, "#7c3aed"))}
                                 className="btn-ghost text-[10px] py-1 px-2 w-full"
                               >
                                 🔍 {lang === "bn" ? "ছবি দেখুন" : "View Photo"}
@@ -1403,7 +1406,7 @@ export default function DealPage({ params }: { params: Promise<{ code: string }>
                 <strong>{t("dealCompleted")}:</strong> {t("dealCompletedText")} ({deal.seller_payout.toLocaleString()} {lang === "bn" ? "টাকা" : "BDT"})
                 {deal.has_unboxing_photo && (
                   <button
-                    onClick={() => setPreviewImage(`${API}/deals/${deal.code}/unboxing-photo`)}
+                    onClick={() => setPreviewImage(makeMockPhotoDataUrl(`${deal.code} Unboxing Proof`, "#10b981"))}
                     className="text-xs text-accent font-semibold hover:underline block pt-1"
                   >
                     📸 {lang === "bn" ? "ক্রেতার আনবক্সিং প্রমাণ দেখুন →" : "View Buyer Unboxing Proof →"}
